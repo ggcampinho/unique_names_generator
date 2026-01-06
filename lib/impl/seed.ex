@@ -37,7 +37,7 @@ defmodule UniqueNamesGenerator.Impl.Seed do
   @spec remove_decimal(float()) :: [String.t]
   def remove_decimal(float) do
     float
-    |> Float.to_string()
+    |> :erlang.float_to_binary([:compact, decimals: 30])
     |> String.codepoints
     |> Enum.filter(fn stringified_point -> stringified_point !== "." end)
   end
